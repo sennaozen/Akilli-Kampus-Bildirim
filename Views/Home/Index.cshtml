@@ -1,0 +1,83 @@
+﻿@model IEnumerable<AkilliKampusWeb.Models.IObserver>
+@{
+    ViewData["Title"] = "Akıllı Kampüs Sistemi";
+}
+
+<div class="container mt-4">
+    <h2 class="text-center text-primary mb-4">Akıllı Kampüs Yönetim Paneli</h2>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-success text-white">Yeni Kullanıcı Ekle</div>
+                <div class="card-body">
+                    <form method="post" action="/Home/AddUser">
+                        <div class="mb-3">
+                            <label>Ad Soyad</label>
+                            <input type="text" name="name" class="form-control" required />
+                        </div>
+                        <div class="mb-3">
+                            <label>Gerçek E-Posta Adresi</label>
+                            <input type="email" name="email" class="form-control" required />
+                        </div>
+                        <div class="mb-3">
+                            <label>Kullanıcı Tipi</label>
+                            <select name="role" class="form-control">
+                                <option value="Student">Öğrenci</option>
+                                <option value="Teacher">Öğretmen</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-success w-100">Kullanıcıyı Kaydet</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-danger text-white">Yeni Duyuru Yayınla</div>
+                <div class="card-body">
+                    <form method="post" action="/Home/PublishAnnouncement">
+                        <div class="mb-3">
+                            <label>Duyuru Başlığı</label>
+                            <input type="text" name="title" class="form-control" required />
+                        </div>
+                        <div class="mb-3">
+                            <label>İçerik</label>
+                            <textarea name="content" class="form-control" required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label>Duyuru Tipi</label>
+                            <select name="type" class="form-control">
+                                <option value="Exam">Sınav Duyurusu</option>
+                                <option value="Event">Etkinlik Duyurusu</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-danger w-100">Tüm Kullanıcılara Duyur (Mail At)</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h4 class="mt-5">Sistemdeki Kullanıcılar</h4>
+    <table class="table table-bordered table-striped mt-2">
+        <thead class="table-dark">
+            <tr>
+                <th>Ad Soyad</th>
+                <th>E-Posta</th>
+                <th>Rol (Tipi)</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var user in Model)
+            {
+                <tr>
+                    <td>@user.Name</td>
+                    <td>@user.Email</td>
+                    <td>@(user.Role == AkilliKampusWeb.Models.UserRole.Student ? "Öğrenci" : "Öğretmen")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

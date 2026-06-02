@@ -1,0 +1,51 @@
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Giriş - Akıllı Kampüs</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <style>
+        body { background-color: #f4f7f6; height: 100vh; display: flex; align-items: center; justify-content: center; }
+        .login-card { border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; width: 100%; max-width: 900px; display: flex; }
+        .login-left { background: linear-setup(135deg, #1e3c72 0%, #2a5298 100%); background-color: #1a233a; color: white; padding: 40px; width: 40%; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+        .login-right { background: white; padding: 50px; width: 60%; }
+        .btn-login { background-color: #4361ee; border: none; padding: 12px; font-weight: bold; border-radius: 8px; }
+        .btn-login:hover { background-color: #3f37c9; }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <div class="login-left">
+            <h1 style="font-size: 3rem;">🎓</h1>
+            <h3 class="fw-bold mt-3">Akıllı Kampüs</h3>
+            <p class="mt-2 text-light opacity-75">Duyuru ve Bildirim Yönetim Sistemi</p>
+        </div>
+        <div class="login-right">
+            <h4 class="fw-bold mb-4">Sisteme Giriş Yapın</h4>
+            
+            @if(TempData["ErrorMessage"] != null)
+            {
+                <div class="alert alert-danger fw-bold text-center">
+                    @TempData["ErrorMessage"]
+                </div>
+            }
+
+            <form action="/Home/PerformLogin" method="post">
+                <div class="mb-3">
+                    <label class="form-label text-muted fw-bold">E-Posta Adresiniz</label>
+                    <input type="email" name="email" class="form-control form-control-lg bg-light border-0" required placeholder="ornek@gmail.com">
+                </div>
+                <div class="mb-4">
+                    <label class="form-label text-muted fw-bold">Şifreniz</label>
+                    <input type="password" name="password" class="form-control form-control-lg bg-light border-0" required placeholder="******">
+                </div>
+                <button type="submit" class="btn btn-primary btn-login w-100 text-white">Oturum Aç</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
